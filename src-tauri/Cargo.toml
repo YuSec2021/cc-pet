@@ -1,0 +1,35 @@
+[package]
+name = "cc-pet"
+version = "0.1.0"
+description = "Claude Code Desktop 桌面状态宠物"
+authors = ["cc-pet"]
+edition = "2021"
+rust-version = "1.77"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# macos-private-api：透明窗口所需。注意开启后无法上架 Mac App Store，
+# 但 CC-Pet 是本地开发者工具，走直接分发。
+# tray-icon + image-png：菜单栏图标（无边框窗口没有别的退出入口）
+tauri = { version = "2", features = ["macos-private-api", "tray-icon", "image-png"] }
+tauri-plugin-autostart = "2"
+
+axum = "0.7"          # 0.8 改了路径参数语法（:token → {token}），升级时要同步改 ingest.rs
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "process"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+rand = "0.8"
+notify = "7"
+
+[features]
+default = []
+
+[profile.release]
+opt-level = "s"      # 宠物是常驻进程，体积优先于极限速度
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

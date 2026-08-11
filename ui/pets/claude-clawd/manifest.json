@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "id": "claude-clawd",
+  "name": "Claude Code Pixel Mark",
+  "author": "cc-pet",
+  "version": "2.5.0",
+  "license": "Reference-based integration; Claude is a trademark of Anthropic",
+  "description": "以 Claude Code 官方极简像素标记为母版的多状态桌面宠物。",
+  "canvas": {
+    "w": 64,
+    "h": 64,
+    "baseline": 58
+  },
+  "scales": [
+    2,
+    3
+  ],
+  "palette": 12,
+  "anchor": {
+    "x": 32,
+    "y": 58
+  },
+  "bubbleOffset": {
+    "x": 34,
+    "y": 8
+  },
+  "render": {
+    "mode": "css-sprite",
+    "precomposedOutline": true
+  },
+  "states": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true
+    },
+    "idle.bubble": {
+      "frames": 10,
+      "fps": 6,
+      "loop": false,
+      "returnTo": "idle"
+    },
+    "idle.headphones": {
+      "frames": 12,
+      "fps": 8,
+      "loop": false,
+      "returnTo": "idle"
+    },
+    "idle.dance": {
+      "frames": 8,
+      "fps": 8,
+      "loop": false,
+      "returnTo": "idle"
+    },
+    "thinking": {
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "working": {
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "blocked": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "review": {
+      "frames": 6,
+      "fps": 8,
+      "loop": false,
+      "hold": "last"
+    },
+    "failed": {
+      "frames": 5,
+      "fps": 6,
+      "loop": false,
+      "hold": "last"
+    },
+    "sleeping": {
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "working.typing": {
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "working.reading": {
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "working.running": {
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "working.searching": {
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "working.delegating": {
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "working.plugging": {
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "poke": {
+      "frames": 5,
+      "fps": 8,
+      "loop": false,
+      "returnTo": "prev"
+    }
+  },
+  "idleActions": {
+    "schema": 1,
+    "states": [
+      "idle",
+      "sleeping"
+    ],
+    "minDelayMs": 3500,
+    "maxDelayMs": 8500,
+    "actions": [
+      {
+        "id": "bubble",
+        "key": "idle.bubble",
+        "weight": 3,
+        "cooldownMs": 9000
+      },
+      {
+        "id": "headphones",
+        "key": "idle.headphones",
+        "weight": 2,
+        "cooldownMs": 14000
+      },
+      {
+        "id": "dance",
+        "key": "idle.dance",
+        "weight": 2,
+        "cooldownMs": 10000
+      }
+    ]
+  },
+  "glow": {
+    "mode": "none",
+    "opacity": 0.85,
+    "exclude": [
+      "idle",
+      "sleeping"
+    ]
+  }
+}

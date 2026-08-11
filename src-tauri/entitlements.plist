@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  硬化运行时（Hardened Runtime）所需的最小 entitlements。
+  公证要求开启硬化运行时，而硬化运行时会默认禁掉一些 WKWebView 需要的能力。
+
+  刻意没有包含的：
+  - com.apple.security.app-sandbox
+      CC-Pet 需要读 ~/.claude/settings.json、监听本地端口、用 open 唤起别的应用，
+      沙箱化会全部挡掉。直接分发不强制沙箱，上 Mac App Store 才需要（我们不上）。
+  - com.apple.security.automation.apple-events
+      唤起 Claude Code 用的是 `open -a`，不走 Apple Event，所以不需要。
+      加了反而会让用户看到一个多余的"想要控制其他应用"授权弹窗。
+  - com.apple.security.network.server
+      只在沙箱下才需要声明才能 bind 端口。非沙箱应用监听 127.0.0.1 不受限。
+-->
+<plist version="1.0">
+<dict>
+  <!-- WKWebView 的 JavaScript JIT。不加这条，硬化运行时下 webview 会白屏 -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+</dict>
+</plist>

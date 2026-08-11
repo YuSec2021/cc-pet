@@ -1,0 +1,35 @@
+{
+  "name": "cc-pet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code Desktop 桌面状态宠物 —— Agent 状态信号器",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "cc-pet": "lite/bin/cc-pet.mjs"
+  },
+  "scripts": {
+    "sprites": "node tools/gen-sprites.mjs",
+    "sprites:sheet": "node tools/gen-sprites.mjs --sheet",
+    "test": "node --test \"lite/test/*.test.mjs\"",
+    "doctor": "node lite/bin/cc-pet.mjs doctor",
+    "daemon": "node lite/bin/cc-pet.mjs daemon",
+    "install:hooks": "node lite/bin/cc-pet.mjs install",
+    "uninstall:hooks": "node lite/bin/cc-pet.mjs uninstall",
+    "validate": "node lite/bin/cc-pet.mjs validate",
+    "tauri": "tauri",
+    "icons": "node tools/gen-icons.mjs",
+    "ui:dev": "node tools/serve.mjs",
+    "replay": "node lite/bin/cc-pet.mjs replay",
+    "dev": "npm run sprites && npm run icons && tauri dev",
+    "build": "npm run sprites && npm run icons && tauri build",
+    "build:universal": "npm run sprites && npm run icons && tauri build --target universal-apple-darwin",
+    "test:rust": "cd src-tauri && cargo test"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0"
+  }
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Tauri 会把这个文件合并进 .app 的 Info.plist。
+  只放 Tauri 自己不生成的键，版本号/名称之类由 tauri.conf.json 负责。
+-->
+<plist version="1.0">
+<dict>
+  <!--
+    LSUIElement = true 会让应用不出现在 Dock 和 Cmd-Tab 应用切换器里，
+    像菜单栏应用一样"隐形"。对一个悬浮宠物来说这通常是你想要的 ——
+    尤其是已经有菜单栏图标做退出入口的情况下。
+
+    CC-Pet 已有菜单栏图标作为完整操作入口，因此固定隐藏 Dock 图标。
+  -->
+  <key>LSUIElement</key>
+  <true/>
+
+  <!-- 后台常驻但不接管前台焦点：启动时不抢占当前应用 -->
+  <key>NSSupportsAutomaticTermination</key>
+  <false/>
+  <key>NSSupportsSuddenTermination</key>
+  <false/>
+
+  <!--
+    注意：这里刻意没有 NSAppleEventsUsageDescription。
+    唤起 Claude Code 走的是 `open -a`（LaunchServices），不需要 Automation 权限。
+    只有将来改用 osascript 做窗口级精确跳转时，才需要补这个键
+    和 com.apple.security.automation.apple-events entitlement。
+    详见 src/activate.rs 顶部的说明。
+  -->
+
+  <key>NSHumanReadableCopyright</key>
+  <string>MIT License</string>
+</dict>
+</plist>

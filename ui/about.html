@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>关于 CC-Pet</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+        background: transparent;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        color: #202124;
+        background: #f6f6f6;
+        text-align: center;
+        user-select: none;
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 28px 26px;
+      }
+
+      .pet {
+        width: 112px;
+        height: 112px;
+        margin: 0 0 14px;
+        object-fit: contain;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+        letter-spacing: -0.25px;
+      }
+
+      .version {
+        margin: 6px 0 13px;
+        color: #6d6d72;
+        font-size: 13px;
+      }
+
+      .description {
+        margin: 0 0 18px;
+        color: #49494d;
+        font-size: 13px;
+      }
+
+      .details {
+        width: 100%;
+        padding-top: 15px;
+        border-top: 1px solid rgba(60, 60, 67, 0.16);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .details p { margin: 0; }
+      .label { color: #77777c; }
+
+      a {
+        color: #3478f6;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      a:hover { text-decoration: underline; }
+
+      .repository {
+        display: block;
+        font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+        font-size: 11px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body { color: #f5f5f7; background: #242426; }
+        .version { color: #a8a8ad; }
+        .description { color: #c9c9cd; }
+        .pet { filter: invert(1); }
+        .details { border-top-color: rgba(235, 235, 245, 0.18); }
+        .label { color: #a8a8ad; }
+        a { color: #64a0ff; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img
+        class="pet"
+        alt="CC-Pet"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAQUlEQVR42u3UQQoAIAgAQf//aXtBRYRhMAsehIg5GSE1LYsG4F/AKWz3D0BPQD4egH4AlxBgBZntt+8B+gMklTcAPhSGiEdvE0AAAAAASUVORK5CYII="
+      />
+      <h1>CC-Pet</h1>
+      <p class="version" id="version">版本 0.1.0</p>
+      <p class="description">Claude Code 桌面状态宠物</p>
+      <section class="details" aria-label="项目信息">
+        <p><span class="label">作者：</span>YuSec2021</p>
+        <p><span class="label">项目地址：</span></p>
+        <a class="repository" id="project-link" href="https://github.com/YuSec2021/cc-pet">
+          git@github.com:YuSec2021/cc-pet.git
+        </a>
+      </section>
+    </main>
+    <script src="about.js"></script>
+  </body>
+</html>

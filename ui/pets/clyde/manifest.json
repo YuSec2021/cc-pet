@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "clyde",
+  "name": "Clyde",
+  "author": "cc-pet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "description": "沉稳的橙色小生物，只有一双眼睛。CC-Pet 默认宠物。",
+  "canvas": {
+    "w": 64,
+    "h": 64,
+    "baseline": 58
+  },
+  "scales": [
+    2,
+    3
+  ],
+  "palette": 11,
+  "anchor": {
+    "x": 32,
+    "y": 58
+  },
+  "bubbleOffset": {
+    "x": 34,
+    "y": 8
+  },
+  "states": {
+    "idle": {
+      "frames": 6,
+      "fps": 4,
+      "loop": true
+    },
+    "thinking": {
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "working": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "blocked": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "review": {
+      "frames": 6,
+      "fps": 8,
+      "loop": false,
+      "hold": "last"
+    },
+    "failed": {
+      "frames": 5,
+      "fps": 6,
+      "loop": false,
+      "hold": "last"
+    },
+    "sleeping": {
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "working.typing": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "working.reading": {
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "working.running": {
+      "frames": 6,
+      "fps": 12,
+      "loop": true
+    },
+    "working.searching": {
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "poke": {
+      "frames": 5,
+      "fps": 12,
+      "loop": false,
+      "returnTo": "prev"
+    }
+  },
+  "glow": {
+    "mode": "outline",
+    "opacity": 0.85
+  }
+}

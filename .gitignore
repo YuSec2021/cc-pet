@@ -1,0 +1,14 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# 生成物：由 npm run sprites / npm run icons 产出，不入库
+ui/pets/*/sprites/
+ui/pets/*/contact-sheet.png
+src-tauri/icons/
+
+# settings.json 的自动备份
+*.ccpet-backup-*
+
+.DS_Store
