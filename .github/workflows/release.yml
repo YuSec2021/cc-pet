@@ -20,6 +20,7 @@ jobs:
       # 先跑 Node 侧测试。它们覆盖状态机 / settings 注入 / 端到端，
       # 跑得比 Rust 编译快得多，早失败早止损。
       - run: node tools/gen-sprites.mjs
+      - run: node tools/gen-icons.mjs
       - run: npm test
 
   build:
