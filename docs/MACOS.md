@@ -214,6 +214,10 @@ xcrun notarytool log <submission-id> --apple-id "$APPLE_ID" --password "$APPLE_P
 | `APPLE_PASSWORD` | App 专用密码 |
 | `APPLE_TEAM_ID` | 开发者后台右上角的 Team ID |
 
+签名信息全部配置正确后，再在仓库 **Settings → Secrets and variables → Actions → Variables**
+中添加 `ENABLE_APPLE_SIGNING=true`。未设置这个变量时，流水线会发布明确标注为
+“未公证”的 Universal DMG，不会尝试读取证书 Secret。
+
 然后：
 
 ```bash

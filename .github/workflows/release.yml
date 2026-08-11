@@ -48,27 +48,16 @@ jobs:
 
       - run: npm ci
 
-      - name: 构建 · 签名 · 公证
+      - name: 构建并发布（未签名）
+        if: vars.ENABLE_APPLE_SIGNING != 'true'
         uses: tauri-apps/tauri-action@v0
         env:
-          # ── 代码签名 ──
-          # APPLE_CERTIFICATE: Developer ID Application 证书导出的 .p12，base64 编码
-          #   security find-identity -v -p codesigning     # 查看本机证书
-          #   base64 -i cert.p12 | pbcopy                  # 转 base64 存进 Secrets
-          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
-          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
-          # ── 公证（notarization）──
-          # 用 App-Specific Password：appleid.apple.com → 登录与安全 → App 专用密码
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: --target universal-apple-darwin
           tagName: ${{ github.ref_name }}
           releaseName: 'CC-Pet ${{ github.ref_name }}'
-          releaseBody: |
+          releaseBody: &release-body |
             CC-Pet 的首个公开版本：让 Claude Code 的工作状态变成一只常驻菜单栏的像素宠物。
 
             ### 主要功能
@@ -90,6 +79,31 @@ jobs:
             ### 校验值
 
             SHA-256 会作为独立 `.sha256` 文件随 Release 提供。
+          releaseDraft: false
+          prerelease: false
+
+      - name: 构建、签名、公证并发布
+        if: vars.ENABLE_APPLE_SIGNING == 'true'
+        uses: tauri-apps/tauri-action@v0
+        env:
+          # ── 代码签名 ──
+          # APPLE_CERTIFICATE: Developer ID Application 证书导出的 .p12，base64 编码
+          #   security find-identity -v -p codesigning     # 查看本机证书
+          #   base64 -i cert.p12 | pbcopy                  # 转 base64 存进 Secrets
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          # ── 公证（notarization）──
+          # 用 App-Specific Password：appleid.apple.com → 登录与安全 → App 专用密码
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: --target universal-apple-darwin
+          tagName: ${{ github.ref_name }}
+          releaseName: 'CC-Pet ${{ github.ref_name }}'
+          releaseBody: *release-body
           releaseDraft: false
           prerelease: false
 
